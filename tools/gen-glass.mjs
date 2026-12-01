@@ -1,5 +1,5 @@
 // Builds other/overlay-glass.css for the Steam menu and Quick Access windows:
-//  - focus animations (gray / translucent white) become translucent black,
+//  - focus animations (gray / translucent white) become translucent Selection Color (black by default),
 //    driven by --kmg-focus-from / --kmg-focus-to
 //  - solid gray / blue-gray backgrounds become translucent black, keeping the
 //    relative hierarchy (lighter grays -> lighter black)
@@ -46,8 +46,9 @@ let css = `/*
   solid grays hide the game. Blur comes from gamescope (Midnight Glass Overlay).
 */
 :root {
-  --kmg-focus-to: rgba(0, 0, 0, var(--kmg-select-alpha, 0.45));
-  --kmg-focus-from: rgba(0, 0, 0, calc(var(--kmg-select-alpha, 0.45) + 0.15));
+  /* Selection Color tints the focus too (black when unset) */
+  --kmg-focus-to: color-mix(in srgb, var(--kmg-select-color, #000) calc(var(--kmg-select-alpha, 0.45) * 100%), transparent);
+  --kmg-focus-from: color-mix(in srgb, var(--kmg-select-color, #000) calc((var(--kmg-select-alpha, 0.45) + 0.15) * 100%), transparent);
 }
 
 /* CSS blur turns black over a game */
