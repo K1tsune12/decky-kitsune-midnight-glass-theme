@@ -53,7 +53,7 @@ const gvDark = Object.fromEntries(Object.entries(darkness).map(([k, a]) =>
 const theme = {
   name: 'Kitsune Midnight Glass',
   author: 'K1tsune12',
-  version: 'v1.3',
+  version: 'v1.3.1',
   manifest_version: 9,
   description: 'Black glass UI inspired by Obsidian that keeps Steam\'s blur and transparency, with Clean Gameview, zoom & blur hero options and a darker game page.',
   inject: {
