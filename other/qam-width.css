@@ -42,8 +42,7 @@
 }
 
 /* the menu's outer box is a fixed 854px; without this the expanded chat stops
-   there and leaves the extra width empty. Matched by a fragment of this Steam
-   build's class name, which CSS Loader leaves alone. */
-[class*="_3DHXr5yONRuN"] {
+   there and leaves the extra width empty. */
+.quickaccessmenu_Container_3DHXr {
   width: calc(854px + var(--kmg-qam-extra)) !important;
 }
