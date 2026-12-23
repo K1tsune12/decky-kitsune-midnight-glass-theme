@@ -342,6 +342,15 @@
             "notificationtoasts.*"
           ]
         },
+        "75%": {
+          "--kmg-menu-alpha": [
+            "0.75",
+            "SP",
+            "MainMenu",
+            "QuickAccess",
+            "notificationtoasts.*"
+          ]
+        },
         "80%": {
           "--kmg-menu-alpha": [
             "0.8",

@@ -82,7 +82,7 @@ const theme = {
     },
     'Menu Opacity': {
       type: 'slider', default: '100%',
-      values: pct([50, 60, 70, 80, 85, 90, 95, 100], '--kmg-menu-alpha', ALL),
+      values: pct([50, 60, 70, 75, 80, 85, 90, 95, 100], '--kmg-menu-alpha', ALL),
     },
     'Dialog Opacity': {
       type: 'slider', default: '70%',
