@@ -42,6 +42,11 @@ const accents = {
   'Orange': '#ff8a1f', 'Gold': '#f5c518', 'Green': '#3ddc84', 'Teal': '#1fd1c1', 'White': '#ffffff',
 };
 
+// Play bar tints: darker than the accents but saturated enough to read as a color
+const barTints = {
+  'Red': '#5a0f1e', 'Orange': '#5a2c06', 'Green': '#0d4422', 'Blue': '#0c2a5c', 'Indigo': '#24145e', 'Violet': '#46105e',
+};
+
 const pct = (list, varName, tabs, map = x => String(x / 100)) =>
   Object.fromEntries(list.map(p => [`${p}%`, v(varName, map(p), tabs)]));
 
@@ -53,7 +58,7 @@ const gvDark = Object.fromEntries(Object.entries(darkness).map(([k, a]) =>
 const theme = {
   name: 'Kitsune Midnight Glass',
   author: 'K1tsune12',
-  version: 'v1.3.2',
+  version: 'v1.3.3',
   manifest_version: 9,
   description: 'Black glass UI inspired by Obsidian that keeps Steam\'s blur and transparency, with Clean Gameview, zoom & blur hero options and a darker game page.',
   inject: {
@@ -135,9 +140,20 @@ const theme = {
       values: {
         'Steam': {},
         'Off': { 'other/ingame-glass.css': SP, ...v('--kmg-ingame-dim', '0', SP) },
-        ...Object.fromEntries([10, 20, 30, 40, 50].map(p =>
+        ...Object.fromEntries([10, 20, 30, 40, 50, 60, 70, 80].map(p =>
           [`${p}%`, { 'other/ingame-glass.css': SP, ...v('--kmg-ingame-dim', String(p / 100), SP) }])),
       },
+    },
+    'In-Game Dim Color': {
+      type: 'dropdown', default: 'Black',
+      values: {
+        'Black': {},
+        'Main Color': v('--kmg-ingame-color', 'var(--kmg-main)', SP),
+        'Accent': v('--kmg-ingame-color', 'var(--kmg-accent, #1a9fff)', SP),
+        ...Object.fromEntries(Object.entries(barTints).map(([k, c]) => [k, v('--kmg-ingame-color', c, SP)])),
+        'Custom': {},
+      },
+      components: [{ name: 'Custom Dim Color', type: 'color-picker', on: 'Custom', default: '#000000', css_variable: '--kmg-ingame-color', tabs: SP }],
     },
     'In-Game Bars Follow Menus': {
       type: 'checkbox', default: 'Yes',
@@ -178,9 +194,9 @@ const theme = {
       type: 'dropdown', default: 'Transparent',
       values: {
         'Transparent': {},
-        'Blur': v('--kmg-bar-blur', 'blur(8px)', SP),
+        'Blur': v('--kmg-bar-blur', 'blur(var(--kmg-bar-blur-px))', SP),
         'Gradient': { ...v('--kmg-bar-play-bg', 'linear-gradient(to bottom, var(--kmg-bar-half), var(--kmg-bar-full))', SP), ...v('--kmg-bar-hltb-bg', 'linear-gradient(to bottom, transparent, var(--kmg-bar-half))', SP) },
-        'Gradient + Blur': { ...v('--kmg-bar-play-bg', 'linear-gradient(to bottom, var(--kmg-bar-half), var(--kmg-bar-full))', SP), ...v('--kmg-bar-hltb-bg', 'linear-gradient(to bottom, transparent, var(--kmg-bar-half))', SP), ...v('--kmg-bar-hltb-mask', 'linear-gradient(to bottom, transparent, #000)', SP), ...v('--kmg-bar-blur', 'blur(8px)', SP) },
+        'Gradient + Blur': { ...v('--kmg-bar-play-bg', 'linear-gradient(to bottom, var(--kmg-bar-half), var(--kmg-bar-full))', SP), ...v('--kmg-bar-hltb-bg', 'linear-gradient(to bottom, transparent, var(--kmg-bar-half))', SP), ...v('--kmg-bar-hltb-mask', 'linear-gradient(to bottom, transparent, #000)', SP), ...v('--kmg-bar-blur', 'blur(var(--kmg-bar-blur-px))', SP) },
         'Clear': { ...v('--kmg-bar-play-bg', 'transparent', SP), ...v('--kmg-bar-hltb-bg', 'transparent', SP) },
       },
     },
@@ -188,12 +204,25 @@ const theme = {
       type: 'slider', default: '33%',
       values: pct([10, 20, 33, 50, 65, 80, 100], '--kmg-bar-alpha', SP),
     },
+    'Play Bar Blur Strength': {
+      type: 'dropdown', default: '8px',
+      values: Object.fromEntries(['4px', '8px', '16px', '24px'].map(px => [px, v('--kmg-bar-blur-px', px, SP)])),
+    },
+    'Play Bar Blur Edge': {
+      type: 'dropdown', default: 'Hard',
+      values: { 'Hard': {}, 'Fade': { 'gameview/bar-fade.css': SP } },
+    },
     'Play Bar Tint': {
       type: 'dropdown', default: 'Steam',
       values: {
         'Steam': {},
         'Main Color': v('--kmg-bar-base', 'var(--kmg-main)', SP),
+        'Black': v('--kmg-bar-base', '#000', SP),
+        'Accent': v('--kmg-bar-base', 'var(--kmg-accent, #1a9fff)', SP),
+        ...Object.fromEntries(Object.entries(barTints).map(([k, c]) => [k, v('--kmg-bar-base', c, SP)])),
+        'Custom': {},
       },
+      components: [{ name: 'Custom Play Bar Color', type: 'color-picker', on: 'Custom', default: '#0e141b', css_variable: '--kmg-bar-base', tabs: SP }],
     },
     'Connect Hero with Body': {
       type: 'checkbox', default: 'No',

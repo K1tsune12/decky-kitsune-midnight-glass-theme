@@ -11,6 +11,7 @@
   --kmg-bar-play-bg: var(--kmg-bar-full);
   --kmg-bar-hltb-bg: var(--kmg-bar-full);
   --kmg-bar-blur: none;
+  --kmg-bar-blur-px: 8px;
   --kmg-bar-hltb-mask: none;
 }
 

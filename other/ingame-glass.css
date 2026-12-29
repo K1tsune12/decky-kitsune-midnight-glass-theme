@@ -7,8 +7,9 @@
 */
 :root {
   --kmg-ingame-dim: 0;
+  --kmg-ingame-color: #000;
 }
 :root:has(.gamepadui_TransparentBackground_3vBmc) .backgroundglass_BackgroundGlass_3rsrz {
-  background: rgba(0, 0, 0, var(--kmg-ingame-dim)) !important;
+  background: color-mix(in srgb, var(--kmg-ingame-color) calc(var(--kmg-ingame-dim) * 100%), transparent) !important;
   backdrop-filter: none !important;
 }

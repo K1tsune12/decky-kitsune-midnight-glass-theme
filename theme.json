@@ -1,7 +1,7 @@
 {
   "name": "Kitsune Midnight Glass",
   "author": "K1tsune12",
-  "version": "v1.3.2",
+  "version": "v1.3.3",
   "manifest_version": 9,
   "description": "Black glass UI inspired by Obsidian that keeps Steam's blur and transparency, with Clean Gameview, zoom & blur hero options and a darker game page.",
   "inject": {
@@ -850,8 +850,103 @@
             "0.5",
             "SP"
           ]
+        },
+        "60%": {
+          "other/ingame-glass.css": [
+            "SP"
+          ],
+          "--kmg-ingame-dim": [
+            "0.6",
+            "SP"
+          ]
+        },
+        "70%": {
+          "other/ingame-glass.css": [
+            "SP"
+          ],
+          "--kmg-ingame-dim": [
+            "0.7",
+            "SP"
+          ]
+        },
+        "80%": {
+          "other/ingame-glass.css": [
+            "SP"
+          ],
+          "--kmg-ingame-dim": [
+            "0.8",
+            "SP"
+          ]
         }
       }
+    },
+    "In-Game Dim Color": {
+      "type": "dropdown",
+      "default": "Black",
+      "values": {
+        "Black": {},
+        "Main Color": {
+          "--kmg-ingame-color": [
+            "var(--kmg-main)",
+            "SP"
+          ]
+        },
+        "Accent": {
+          "--kmg-ingame-color": [
+            "var(--kmg-accent, #1a9fff)",
+            "SP"
+          ]
+        },
+        "Red": {
+          "--kmg-ingame-color": [
+            "#5a0f1e",
+            "SP"
+          ]
+        },
+        "Orange": {
+          "--kmg-ingame-color": [
+            "#5a2c06",
+            "SP"
+          ]
+        },
+        "Green": {
+          "--kmg-ingame-color": [
+            "#0d4422",
+            "SP"
+          ]
+        },
+        "Blue": {
+          "--kmg-ingame-color": [
+            "#0c2a5c",
+            "SP"
+          ]
+        },
+        "Indigo": {
+          "--kmg-ingame-color": [
+            "#24145e",
+            "SP"
+          ]
+        },
+        "Violet": {
+          "--kmg-ingame-color": [
+            "#46105e",
+            "SP"
+          ]
+        },
+        "Custom": {}
+      },
+      "components": [
+        {
+          "name": "Custom Dim Color",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#000000",
+          "css_variable": "--kmg-ingame-color",
+          "tabs": [
+            "SP"
+          ]
+        }
+      ]
     },
     "In-Game Bars Follow Menus": {
       "type": "checkbox",
@@ -1038,7 +1133,7 @@
         "Transparent": {},
         "Blur": {
           "--kmg-bar-blur": [
-            "blur(8px)",
+            "blur(var(--kmg-bar-blur-px))",
             "SP"
           ]
         },
@@ -1066,7 +1161,7 @@
             "SP"
           ],
           "--kmg-bar-blur": [
-            "blur(8px)",
+            "blur(var(--kmg-bar-blur-px))",
             "SP"
           ]
         },
@@ -1130,6 +1225,48 @@
         }
       }
     },
+    "Play Bar Blur Strength": {
+      "type": "dropdown",
+      "default": "8px",
+      "values": {
+        "4px": {
+          "--kmg-bar-blur-px": [
+            "4px",
+            "SP"
+          ]
+        },
+        "8px": {
+          "--kmg-bar-blur-px": [
+            "8px",
+            "SP"
+          ]
+        },
+        "16px": {
+          "--kmg-bar-blur-px": [
+            "16px",
+            "SP"
+          ]
+        },
+        "24px": {
+          "--kmg-bar-blur-px": [
+            "24px",
+            "SP"
+          ]
+        }
+      }
+    },
+    "Play Bar Blur Edge": {
+      "type": "dropdown",
+      "default": "Hard",
+      "values": {
+        "Hard": {},
+        "Fade": {
+          "gameview/bar-fade.css": [
+            "SP"
+          ]
+        }
+      }
+    },
     "Play Bar Tint": {
       "type": "dropdown",
       "default": "Steam",
@@ -1140,8 +1277,69 @@
             "var(--kmg-main)",
             "SP"
           ]
+        },
+        "Black": {
+          "--kmg-bar-base": [
+            "#000",
+            "SP"
+          ]
+        },
+        "Accent": {
+          "--kmg-bar-base": [
+            "var(--kmg-accent, #1a9fff)",
+            "SP"
+          ]
+        },
+        "Red": {
+          "--kmg-bar-base": [
+            "#5a0f1e",
+            "SP"
+          ]
+        },
+        "Orange": {
+          "--kmg-bar-base": [
+            "#5a2c06",
+            "SP"
+          ]
+        },
+        "Green": {
+          "--kmg-bar-base": [
+            "#0d4422",
+            "SP"
+          ]
+        },
+        "Blue": {
+          "--kmg-bar-base": [
+            "#0c2a5c",
+            "SP"
+          ]
+        },
+        "Indigo": {
+          "--kmg-bar-base": [
+            "#24145e",
+            "SP"
+          ]
+        },
+        "Violet": {
+          "--kmg-bar-base": [
+            "#46105e",
+            "SP"
+          ]
+        },
+        "Custom": {}
+      },
+      "components": [
+        {
+          "name": "Custom Play Bar Color",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#0e141b",
+          "css_variable": "--kmg-bar-base",
+          "tabs": [
+            "SP"
+          ]
         }
-      }
+      ]
     },
     "Connect Hero with Body": {
       "type": "checkbox",

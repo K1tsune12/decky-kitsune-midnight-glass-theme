@@ -67,7 +67,8 @@ already includes what they do.
 | Notification Color | Background color of notification toasts (Main Color, presets or a custom color) |
 | Overlay Glass | Translucent Steam menu and Quick Access over games: dark selections, readable text, no solid grays |
 | In-Game Menu Style | Theme look for the Steam menu while a game is running |
-| In-Game Dim | Extra dim behind menus while a game is running (Steam keeps the original glass) |
+| In-Game Dim | Dim behind menus while a game is running, up to 80% (Steam keeps the original glass) |
+| In-Game Dim Color | Color of that dim: black, the main color, the accent color, a dark red, orange, green, blue, indigo or violet, or a custom color |
 | In-Game Bars Follow Menus | Top bar and footer use the menu color and opacity while a game is running |
 | Text Shadow | Soft shadow behind text, for bright games |
 | Gameview Darkness | How dark the game page is below the play bar (Original keeps Steam's look) |
@@ -75,8 +76,10 @@ already includes what they do.
 | Online Badge Opacity | Background opacity of the PlayCount "online" badge |
 | Play Bar Style | Transparent, Blur, Gradient, Gradient + Blur or Clear, for the play bar and HLTB bar |
 | Play Bar Opacity | Strength of the play bar / HLTB background |
-| Play Bar Tint | Steam's original tint or the theme's main color |
-| Connect Hero with Body | Lets the hero image continue behind the play bar area |
+| Play Bar Blur Strength | How strong the Blur styles blur the art behind the bar: 4, 8 (default), 16 or 24 px |
+| Play Bar Blur Edge | Hard (default): the blur starts at the top of the bar. Fade: the blur and the tint fade in above the bar, with no straight line across the art |
+| Play Bar Tint | Steam's tint, the theme's main color, black, the accent color, a dark red, orange, green, blue, indigo or violet, or a custom color |
+| Connect Hero with Body | Ends the hero image at the play bar, where Steam's blurred background of the page takes over |
 | Hero Alignment | Zoom-Center, Zoom-Left, Zoom-Right, Contain, Stretch or Custom Zoom & Blur |
 | Official / Custom Hero Zoom | Zoom for official and custom artwork (Custom Zoom & Blur mode) |
 | Zoom Fill Blur | Blur of the fill behind the zoomed image (Custom Zoom & Blur mode) |
