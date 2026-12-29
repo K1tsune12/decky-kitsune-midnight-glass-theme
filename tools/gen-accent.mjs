@@ -3,6 +3,7 @@
 // Hashed class names are swapped for CSS Loader's stable names when known.
 // usage: node gen-accent.mjs <out.css> <blue_*.json ...>
 import fs from 'node:fs';
+import { merge } from './merge-css.mjs';
 
 const [, , out, ...inputs] = process.argv;
 const mapping = JSON.parse(fs.readFileSync(new URL('./stable.json', import.meta.url)));
@@ -51,5 +52,6 @@ for (const r of rules.values()) {
   css += `\n${translateSelector(r.sel)} {\n${decls}\n}\n`;
   n++;
 }
-fs.writeFileSync(out, css);
+// same result, smaller file (see merge-css.mjs)
+fs.writeFileSync(out, merge(css));
 console.log(`wrote ${n} rules to ${out}`);

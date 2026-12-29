@@ -9,6 +9,7 @@
 //  - white highlights and light translucent panels become dark
 // usage: node gen-glass.mjs <out.css> <scan.json> [scancolor.json] [scantext.json] [scanshadow.json] [scanlight.json]
 import fs from 'node:fs';
+import { merge } from './merge-css.mjs';
 
 const [, , out, scanFile, colorFile, textFile, shadowFile, lightFile] = process.argv;
 const scan = JSON.parse(fs.readFileSync(scanFile, 'utf8'));
@@ -162,5 +163,6 @@ css += `
 }
 `;
 
-fs.writeFileSync(out, css);
+// same result, smaller file (see merge-css.mjs)
+fs.writeFileSync(out, merge(css));
 console.log(`keyframes: ${kfCount}, background rules: ${bySel.size}, size: ${(css.length / 1024).toFixed(0)} KiB`);

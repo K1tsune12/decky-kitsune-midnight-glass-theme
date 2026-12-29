@@ -46,3 +46,11 @@ SteamUI stylesheets, so they follow Steam's current class names.
    node gen-accent.mjs ../other/accent.css blue_*.json
    node gen-glass.mjs ../other/overlay-glass.css scan.json scancolor.json scantext.json scanshadow.json scanlight.json
    ```
+
+Both generators pass their output through `merge-css.mjs`, which merges rules
+with the same declarations into one selector list without changing which
+declaration wins. To check a merged file against the unmerged one:
+
+```sh
+node tools/merge-css.mjs --check before.css after.css
+```
