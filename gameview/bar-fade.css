@@ -12,7 +12,10 @@
   --kmg-bar-fade: 64px;
 }
 
-.basicappdetailssectionstyler_PlaySection_3scbH {
+/* Neither the Play bar nor the text title (shown when a game has no logo art)
+   blurs by itself here: their own blur boxes start at a hard edge. */
+:root .basicappdetailssectionstyler_PlaySection_3scbH,
+:root .sharedappdetailsheader_TitleSection_1P_tv {
   backdrop-filter: none !important;
 }
 
