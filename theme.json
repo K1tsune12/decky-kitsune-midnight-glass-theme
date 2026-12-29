@@ -1,7 +1,7 @@
 {
   "name": "Kitsune Midnight Glass",
   "author": "K1tsune12",
-  "version": "v1.3.3",
+  "version": "v1.3.4",
   "manifest_version": 9,
   "description": "Black glass UI inspired by Obsidian that keeps Steam's blur and transparency, with Clean Gameview, zoom & blur hero options and a darker game page.",
   "inject": {
@@ -1126,6 +1126,111 @@
         }
       }
     },
+    "Bars Color": {
+      "type": "dropdown",
+      "default": "Steam",
+      "values": {
+        "Steam": {},
+        "Main Color": {
+          "--kmg-bars-base-set": [
+            "var(--kmg-main)",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Black": {
+          "--kmg-bars-base-set": [
+            "#000",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Accent": {
+          "--kmg-bars-base-set": [
+            "var(--kmg-accent, #1a9fff)",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Red": {
+          "--kmg-bars-base-set": [
+            "#5a0f1e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Orange": {
+          "--kmg-bars-base-set": [
+            "#5a2c06",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Green": {
+          "--kmg-bars-base-set": [
+            "#0d4422",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Blue": {
+          "--kmg-bars-base-set": [
+            "#0c2a5c",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Indigo": {
+          "--kmg-bars-base-set": [
+            "#24145e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Violet": {
+          "--kmg-bars-base-set": [
+            "#46105e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Custom": {
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        }
+      },
+      "components": [
+        {
+          "name": "Custom Bars Color",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#0e141b",
+          "css_variable": "--kmg-bars-base-set",
+          "tabs": [
+            "SP"
+          ]
+        }
+      ]
+    },
     "Play Bar Style": {
       "type": "dropdown",
       "default": "Gradient + Blur",
@@ -1269,59 +1374,347 @@
     },
     "Play Bar Tint": {
       "type": "dropdown",
+      "default": "Same as All Bars",
+      "values": {
+        "Same as All Bars": {},
+        "Steam": {
+          "--kmg-bar-base-set": [
+            "rgb(14, 20, 27)",
+            "SP"
+          ]
+        },
+        "Main Color": {
+          "--kmg-bar-base-set": [
+            "var(--kmg-main)",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Black": {
+          "--kmg-bar-base-set": [
+            "#000",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Accent": {
+          "--kmg-bar-base-set": [
+            "var(--kmg-accent, #1a9fff)",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Red": {
+          "--kmg-bar-base-set": [
+            "#5a0f1e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Orange": {
+          "--kmg-bar-base-set": [
+            "#5a2c06",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Green": {
+          "--kmg-bar-base-set": [
+            "#0d4422",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Blue": {
+          "--kmg-bar-base-set": [
+            "#0c2a5c",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Indigo": {
+          "--kmg-bar-base-set": [
+            "#24145e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Violet": {
+          "--kmg-bar-base-set": [
+            "#46105e",
+            "SP"
+          ],
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        },
+        "Custom": {
+          "gameview/hltb-tint.css": [
+            "SP"
+          ]
+        }
+      },
+      "components": [
+        {
+          "name": "Custom Play Bar Color",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#0e141b",
+          "css_variable": "--kmg-bar-base-set",
+          "tabs": [
+            "SP"
+          ]
+        }
+      ]
+    },
+    "Footer Style": {
+      "type": "dropdown",
       "default": "Steam",
       "values": {
         "Steam": {},
+        "Blur": {
+          "other/footer.css": [
+            "SP"
+          ],
+          "--kmg-foot-blur-set": [
+            "blur(var(--kmg-foot-blur-px))",
+            "SP"
+          ]
+        },
+        "Gradient": {
+          "other/footer.css": [
+            "SP"
+          ],
+          "--kmg-foot-bg-set": [
+            "linear-gradient(to bottom, var(--kmg-foot-half), var(--kmg-foot-full))",
+            "SP"
+          ],
+          "--kmg-foot-page-bg-set": [
+            "var(--kmg-foot-full)",
+            "SP"
+          ],
+          "--kmg-foot-top-set": [
+            "var(--kmg-foot-half)",
+            "SP"
+          ],
+          "--kmg-foot-blur-set": [
+            "none",
+            "SP"
+          ]
+        },
+        "Gradient + Blur": {
+          "other/footer.css": [
+            "SP"
+          ],
+          "--kmg-foot-bg-set": [
+            "linear-gradient(to bottom, var(--kmg-foot-half), var(--kmg-foot-full))",
+            "SP"
+          ],
+          "--kmg-foot-page-bg-set": [
+            "var(--kmg-foot-full)",
+            "SP"
+          ],
+          "--kmg-foot-top-set": [
+            "var(--kmg-foot-half)",
+            "SP"
+          ],
+          "--kmg-foot-blur-set": [
+            "blur(var(--kmg-foot-blur-px))",
+            "SP"
+          ]
+        },
+        "Clear": {
+          "other/footer.css": [
+            "SP"
+          ],
+          "--kmg-foot-blur-set": [
+            "none",
+            "SP"
+          ],
+          "--kmg-foot-bg-set": [
+            "transparent",
+            "SP"
+          ],
+          "--kmg-foot-page-bg-set": [
+            "transparent",
+            "SP"
+          ],
+          "--kmg-foot-top-set": [
+            "transparent",
+            "SP"
+          ]
+        }
+      }
+    },
+    "Footer Opacity": {
+      "type": "slider",
+      "default": "Same as Play Bar",
+      "values": {
+        "Same as Play Bar": {},
+        "10%": {
+          "--kmg-foot-alpha-set": [
+            "0.1",
+            "SP"
+          ]
+        },
+        "20%": {
+          "--kmg-foot-alpha-set": [
+            "0.2",
+            "SP"
+          ]
+        },
+        "33%": {
+          "--kmg-foot-alpha-set": [
+            "0.33",
+            "SP"
+          ]
+        },
+        "50%": {
+          "--kmg-foot-alpha-set": [
+            "0.5",
+            "SP"
+          ]
+        },
+        "65%": {
+          "--kmg-foot-alpha-set": [
+            "0.65",
+            "SP"
+          ]
+        },
+        "80%": {
+          "--kmg-foot-alpha-set": [
+            "0.8",
+            "SP"
+          ]
+        },
+        "100%": {
+          "--kmg-foot-alpha-set": [
+            "1",
+            "SP"
+          ]
+        }
+      }
+    },
+    "Footer Blur Strength": {
+      "type": "dropdown",
+      "default": "Same as Play Bar",
+      "values": {
+        "Same as Play Bar": {},
+        "4px": {
+          "--kmg-foot-blur-px-set": [
+            "4px",
+            "SP"
+          ]
+        },
+        "8px": {
+          "--kmg-foot-blur-px-set": [
+            "8px",
+            "SP"
+          ]
+        },
+        "16px": {
+          "--kmg-foot-blur-px-set": [
+            "16px",
+            "SP"
+          ]
+        },
+        "24px": {
+          "--kmg-foot-blur-px-set": [
+            "24px",
+            "SP"
+          ]
+        }
+      }
+    },
+    "Footer Blur Edge": {
+      "type": "dropdown",
+      "default": "Hard",
+      "values": {
+        "Hard": {},
+        "Fade": {
+          "other/footer-fade.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Footer Tint": {
+      "type": "dropdown",
+      "default": "Same as Play Bar",
+      "values": {
+        "Same as Play Bar": {},
+        "Steam": {
+          "--kmg-foot-base-set": [
+            "rgb(14, 20, 27)",
+            "SP"
+          ]
+        },
         "Main Color": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "var(--kmg-main)",
             "SP"
           ]
         },
         "Black": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#000",
             "SP"
           ]
         },
         "Accent": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "var(--kmg-accent, #1a9fff)",
             "SP"
           ]
         },
         "Red": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#5a0f1e",
             "SP"
           ]
         },
         "Orange": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#5a2c06",
             "SP"
           ]
         },
         "Green": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#0d4422",
             "SP"
           ]
         },
         "Blue": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#0c2a5c",
             "SP"
           ]
         },
         "Indigo": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#24145e",
             "SP"
           ]
         },
         "Violet": {
-          "--kmg-bar-base": [
+          "--kmg-foot-base-set": [
             "#46105e",
             "SP"
           ]
@@ -1330,16 +1723,28 @@
       },
       "components": [
         {
-          "name": "Custom Play Bar Color",
+          "name": "Custom Footer Color",
           "type": "color-picker",
           "on": "Custom",
           "default": "#0e141b",
-          "css_variable": "--kmg-bar-base",
+          "css_variable": "--kmg-foot-base-set",
           "tabs": [
             "SP"
           ]
         }
       ]
+    },
+    "Hero Behind Footer": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "Yes": {
+          "gameview/hero-under-footer.css": [
+            "SP"
+          ]
+        },
+        "No": {}
+      }
     },
     "Connect Hero with Body": {
       "type": "checkbox",

@@ -1,0 +1,107 @@
+/*
+  Footer (the button hints bar at the bottom: STEAM Menu, Select, Back) styled
+  like the Play bar. Its tint, opacity and blur strength follow the Play bar
+  unless set on their own, so the footer, the Play bar and the HowLongToBeat
+  bar can share one look.
+
+  Patches set the *-set variables. They are never defined in a file, so the
+  fallbacks below apply until a patch sets one, whatever the injection order.
+
+  Left alone while a game is running (CSS blur cannot see the game, and
+  "In-Game Bars Follow Menus" styles the footer there) and in the Quick Access
+  menu, whose footer shows the menu panel behind it.
+*/
+:root {
+  --kmg-foot-base: var(--kmg-foot-base-set, var(--kmg-bar-base));
+  --kmg-foot-alpha: var(--kmg-foot-alpha-set, var(--kmg-bar-alpha));
+  --kmg-foot-blur-px: var(--kmg-foot-blur-px-set, var(--kmg-bar-blur-px));
+  --kmg-foot-full: color-mix(in srgb, var(--kmg-foot-base) calc(var(--kmg-foot-alpha) * 100%), transparent);
+  --kmg-foot-half: color-mix(in srgb, var(--kmg-foot-base) calc(var(--kmg-foot-alpha) * 50%), transparent);
+  /* the color at the footer's top edge, where Footer Blur Edge = Fade ends */
+  --kmg-foot-top: var(--kmg-foot-top-set, var(--kmg-foot-full));
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *) {
+  background: var(--kmg-foot-bg-set, var(--kmg-foot-full)) !important;
+  backdrop-filter: var(--kmg-foot-blur-set, none) !important;
+  /* Steam's thin light line on top would cut the blur and the Fade edge */
+  border-top: none !important;
+}
+
+/*
+  Game page: the footer sits right under the Play bar. A gradient there starts
+  where the Play bar's ends (full tint), so the two read as one panel.
+*/
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.sharedappdetailsheader_TopCapsule_2meE3) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *) {
+  background: var(--kmg-foot-page-bg-set, var(--kmg-foot-bg-set, var(--kmg-foot-full))) !important;
+  /* reach the Play bar: a shorter footer (other footer themes) leaves a thin
+     untinted line between the two */
+  min-height: var(--kmg-footer-height) !important;
+  box-sizing: border-box !important;
+}
+
+/*
+  Game page: two blurs meeting at one edge (the Play bar's and the footer's)
+  leave a small step in brightness, since each stops at its own edge. The
+  footer's blur moves to a layer that starts --kmg-foot-overlap higher and
+  fades in, so the two blend. isolation keeps that layer above the page and
+  under the button hints.
+*/
+:root {
+  --kmg-foot-overlap: 12px;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.sharedappdetailsheader_TopCapsule_2meE3) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *) {
+  backdrop-filter: none !important;
+  isolation: isolate !important;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.sharedappdetailsheader_TopCapsule_2meE3) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: calc(100% + var(--kmg-foot-overlap)) !important;
+  backdrop-filter: var(--kmg-foot-blur-set, none) !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--kmg-foot-overlap)) !important;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--kmg-foot-overlap)) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/*
+  STEAM menu or Quick Access open: Steam darkens the page, and the top bar with
+  a layer of its own (half black, strong blur). The footer sits above that dim,
+  so it stayed bright. Give it the same kind of layer while a menu is open, a
+  little darker because the art behind the footer is usually brighter than
+  behind the top bar. Never while a game runs (see above). The doubled
+  class makes this win over the game page and Fade rules, whatever loads last.
+*/
+:root {
+  --kmg-foot-menu-bg: rgba(0, 0, 0, 0.65);
+  --kmg-foot-menu-blur: blur(100px);
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.backgroundglass_Visible_fSM7w) .footer_BasicFooter_3T1iF.footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *) {
+  background: var(--kmg-foot-menu-bg) !important;
+  backdrop-filter: none !important;
+  isolation: isolate !important;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.backgroundglass_Visible_fSM7w) .footer_BasicFooter_3T1iF.footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  backdrop-filter: var(--kmg-foot-menu-blur) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* no Fade tint above the footer: the top bar ends at a clean edge too */
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):has(.backgroundglass_Visible_fSM7w) .footer_BasicFooter_3T1iF.footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *)::after {
+  background: none !important;
+}

@@ -74,11 +74,18 @@ already includes what they do.
 | Gameview Darkness | How dark the game page is below the play bar (Original keeps Steam's look) |
 | Home Background Zoom | Slow zoom on the home background: Steam (default) or Off (still background) |
 | Online Badge Opacity | Background opacity of the PlayCount "online" badge |
+| Bars Color | One color for the whole set of bars on the game page: the play bar, the HLTB bar and the footer. Steam's tint (default), the theme's main color, black, the accent color, a dark red, orange, green, blue, indigo or violet, or a custom color. Each bar's own tint follows it unless you set that bar on its own. A color also paints HLTB's default bar, which otherwise keeps HLTB's own look |
 | Play Bar Style | Transparent, Blur, Gradient, Gradient + Blur or Clear, for the play bar and HLTB bar |
 | Play Bar Opacity | Strength of the play bar / HLTB background |
 | Play Bar Blur Strength | How strong the Blur styles blur the art behind the bar: 4, 8 (default), 16 or 24 px |
 | Play Bar Blur Edge | Hard (default): the blur starts at the top of the bar. Fade: the blur and the tint fade in above the bar, with no straight line across the art |
-| Play Bar Tint | Steam's tint, the theme's main color, black, the accent color, a dark red, orange, green, blue, indigo or violet, or a custom color |
+| Play Bar Tint | Same as All Bars (default, follows Bars Color), or its own color from the same list |
+| Footer Style | The button hints bar at the bottom (STEAM Menu, Select, Back): Steam (default, unchanged), Blur, Gradient, Gradient + Blur or Clear. While the STEAM or Quick Access menu is open it darkens like the top bar. Applies outside games; turn off other footer themes (such as DellyFooter) so they don't mix |
+| Footer Opacity | Strength of the footer background. Same as Play bar by default |
+| Footer Blur Strength | 4, 8, 16 or 24 px. Same as Play bar by default |
+| Footer Blur Edge | Hard (default) or Fade: the blur and the tint fade in above the footer, so content blurs bit by bit as it scrolls under it. Not on the game page, where the footer joins the Play bar instead |
+| Footer Tint | Same as Play bar (default, so it also follows Bars Color), or its own color from the same list |
+| Hero Behind Footer | Continues the hero image behind the footer, so a blurred footer shows the art like the Play bar. The image gets a little taller, so it is framed slightly differently |
 | Connect Hero with Body | Ends the hero image at the play bar, where Steam's blurred background of the page takes over |
 | Hero Alignment | Zoom-Center, Zoom-Left, Zoom-Right, Contain, Stretch or Custom Zoom & Blur |
 | Official / Custom Hero Zoom | Zoom for official and custom artwork (Custom Zoom & Blur mode) |

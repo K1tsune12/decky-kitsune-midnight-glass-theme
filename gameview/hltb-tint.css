@@ -1,0 +1,10 @@
+/*
+  Bars Color / Play Bar Tint with HLTB's default layout (a bar of its own
+  between the hero and the Play bar). HLTB paints that bar itself, so a chosen
+  color would skip it. Loaded only when a color is chosen: with Steam's tint
+  the bar keeps HLTB's own look. The "clean" layout is styled in bar.css.
+*/
+#hltb-for-deck .hltb-info:not([class*="clean"]) {
+  background: var(--kmg-bar-hltb-bg) !important;
+  border-bottom: none !important;
+}

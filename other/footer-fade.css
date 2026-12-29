@@ -1,0 +1,51 @@
+/*
+  Footer Blur Edge = Fade: the footer's blur and tint fade in above it instead
+  of starting at a hard edge, so what scrolls toward the footer blurs bit by
+  bit. With Footer Style = Steam (other/footer.css not loaded) it still blurs,
+  at the Play bar's strength, so the blur other footer themes add is kept.
+
+  The blur moves to ::before, a layer that covers the footer and reaches
+  --kmg-foot-fade above it, masked so it fades in. The footer itself stops
+  blurring: a blurring parent would hide everything but itself from that
+  layer. ::after fades the tint in over the same strip, ending at the color
+  the footer starts with. isolation makes the footer its own stacking context
+  on every page, so both layers stay above the page and under the buttons.
+
+  Not on the game page: there the fade would blur the Play button. The footer
+  joins the Play bar instead (see other/footer.css).
+*/
+:root {
+  --kmg-foot-fade: 24px;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):not(:has(.sharedappdetailsheader_TopCapsule_2meE3)) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *) {
+  backdrop-filter: none !important;
+  isolation: isolate !important;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):not(:has(.sharedappdetailsheader_TopCapsule_2meE3)) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: calc(100% + var(--kmg-foot-fade)) !important;
+  /* the Gradient and Clear styles set --kmg-foot-blur-set: none */
+  backdrop-filter: var(--kmg-foot-blur-set, blur(var(--kmg-foot-blur-px, var(--kmg-bar-blur-px, 8px)))) !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--kmg-foot-fade)) !important;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--kmg-foot-fade)) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+:root:not(:has(.gamepadui_TransparentBackground_3vBmc)):not(:has(.sharedappdetailsheader_TopCapsule_2meE3)) .footer_BasicFooter_3T1iF:not(.quickaccessmenu_QuickAccessMenu_V0cr- *)::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 100% !important;
+  height: var(--kmg-foot-fade) !important;
+  background: linear-gradient(to bottom, transparent, var(--kmg-foot-top)) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}

@@ -46,6 +46,29 @@ const accents = {
 const barTints = {
   'Red': '#5a0f1e', 'Orange': '#5a2c06', 'Green': '#0d4422', 'Blue': '#0c2a5c', 'Indigo': '#24145e', 'Violet': '#46105e',
 };
+// Color choices shared by the bar options (theme colors, then the tints above)
+const barColors = (varName, { black = true } = {}) => ({
+  'Main Color': v(varName, 'var(--kmg-main)', SP),
+  ...(black ? { 'Black': v(varName, '#000', SP) } : {}),
+  'Accent': v(varName, 'var(--kmg-accent, #1a9fff)', SP),
+  ...Object.fromEntries(Object.entries(barTints).map(([k, c]) => [k, v(varName, c, SP)])),
+});
+const STEAM_BAR = 'rgb(14, 20, 27)';
+// The Play bar's colors also reach HLTB's default layout, which needs its own file
+const hltbTint = { 'gameview/hltb-tint.css': SP };
+const withHltb = (values) => Object.fromEntries(Object.entries(values).map(([k, x]) => [k, { ...x, ...hltbTint }]));
+
+const footBlur = v('--kmg-foot-blur-set', 'blur(var(--kmg-foot-blur-px))', SP);
+// Styles without blur say so: Footer Blur Edge = Fade blurs by default (it also
+// works with Footer Style = Steam, keeping the blur other footer themes add).
+const footNoBlur = v('--kmg-foot-blur-set', 'none', SP);
+// Footer gradient like the Play bar's; on the game page it starts at full tint
+// where the Play bar's gradient ends. The top color is where a Fade edge ends.
+const footGradient = {
+  ...v('--kmg-foot-bg-set', 'linear-gradient(to bottom, var(--kmg-foot-half), var(--kmg-foot-full))', SP),
+  ...v('--kmg-foot-page-bg-set', 'var(--kmg-foot-full)', SP),
+  ...v('--kmg-foot-top-set', 'var(--kmg-foot-half)', SP),
+};
 
 const pct = (list, varName, tabs, map = x => String(x / 100)) =>
   Object.fromEntries(list.map(p => [`${p}%`, v(varName, map(p), tabs)]));
@@ -58,7 +81,7 @@ const gvDark = Object.fromEntries(Object.entries(darkness).map(([k, a]) =>
 const theme = {
   name: 'Kitsune Midnight Glass',
   author: 'K1tsune12',
-  version: 'v1.3.3',
+  version: 'v1.3.4',
   manifest_version: 9,
   description: 'Black glass UI inspired by Obsidian that keeps Steam\'s blur and transparency, with Clean Gameview, zoom & blur hero options and a darker game page.',
   inject: {
@@ -148,9 +171,7 @@ const theme = {
       type: 'dropdown', default: 'Black',
       values: {
         'Black': {},
-        'Main Color': v('--kmg-ingame-color', 'var(--kmg-main)', SP),
-        'Accent': v('--kmg-ingame-color', 'var(--kmg-accent, #1a9fff)', SP),
-        ...Object.fromEntries(Object.entries(barTints).map(([k, c]) => [k, v('--kmg-ingame-color', c, SP)])),
+        ...barColors('--kmg-ingame-color', { black: false }),
         'Custom': {},
       },
       components: [{ name: 'Custom Dim Color', type: 'color-picker', on: 'Custom', default: '#000000', css_variable: '--kmg-ingame-color', tabs: SP }],
@@ -190,6 +211,18 @@ const theme = {
       values: Object.fromEntries([0, 20, 40, 60, 80, 100].map(p =>
         [`${p}%`, { 'gameview/badge.css': SP, ...v('--kmg-badge-alpha', String(p / 100), SP) }])),
     },
+    // One color for the whole set of bars on the game page: the Play bar, the
+    // HowLongToBeat bar and the footer (each of their Tint options defaults to
+    // following it).
+    'Bars Color': {
+      type: 'dropdown', default: 'Steam',
+      values: {
+        'Steam': {},
+        ...withHltb(barColors('--kmg-bars-base-set')),
+        'Custom': hltbTint,
+      },
+      components: [{ name: 'Custom Bars Color', type: 'color-picker', on: 'Custom', default: '#0e141b', css_variable: '--kmg-bars-base-set', tabs: SP }],
+    },
     'Play Bar Style': {
       type: 'dropdown', default: 'Transparent',
       values: {
@@ -212,17 +245,55 @@ const theme = {
       type: 'dropdown', default: 'Hard',
       values: { 'Hard': {}, 'Fade': { 'gameview/bar-fade.css': SP } },
     },
+    // Play bar and HowLongToBeat bar color; follows Bars Color unless set here.
+    // 'Steam' stays an explicit color so setups saved before Bars Color keep their look.
     'Play Bar Tint': {
+      type: 'dropdown', default: 'Same as All Bars',
+      values: {
+        'Same as All Bars': {},
+        'Steam': v('--kmg-bar-base-set', STEAM_BAR, SP),
+        ...withHltb(barColors('--kmg-bar-base-set')),
+        'Custom': hltbTint,
+      },
+      components: [{ name: 'Custom Play Bar Color', type: 'color-picker', on: 'Custom', default: '#0e141b', css_variable: '--kmg-bar-base-set', tabs: SP }],
+    },
+    // Footer (button hints bar). Each style injects other/footer.css; tint,
+    // opacity and blur strength follow the Play bar unless set here.
+    'Footer Style': {
       type: 'dropdown', default: 'Steam',
       values: {
         'Steam': {},
-        'Main Color': v('--kmg-bar-base', 'var(--kmg-main)', SP),
-        'Black': v('--kmg-bar-base', '#000', SP),
-        'Accent': v('--kmg-bar-base', 'var(--kmg-accent, #1a9fff)', SP),
-        ...Object.fromEntries(Object.entries(barTints).map(([k, c]) => [k, v('--kmg-bar-base', c, SP)])),
+        'Blur': { 'other/footer.css': SP, ...footBlur },
+        'Gradient': { 'other/footer.css': SP, ...footGradient, ...footNoBlur },
+        'Gradient + Blur': { 'other/footer.css': SP, ...footGradient, ...footBlur },
+        'Clear': { 'other/footer.css': SP, ...footNoBlur, ...v('--kmg-foot-bg-set', 'transparent', SP), ...v('--kmg-foot-page-bg-set', 'transparent', SP), ...v('--kmg-foot-top-set', 'transparent', SP) },
+      },
+    },
+    'Footer Opacity': {
+      type: 'slider', default: 'Same as Play Bar',
+      values: { 'Same as Play Bar': {}, ...pct([10, 20, 33, 50, 65, 80, 100], '--kmg-foot-alpha-set', SP) },
+    },
+    'Footer Blur Strength': {
+      type: 'dropdown', default: 'Same as Play Bar',
+      values: { 'Same as Play Bar': {}, ...Object.fromEntries(['4px', '8px', '16px', '24px'].map(px => [px, v('--kmg-foot-blur-px-set', px, SP)])) },
+    },
+    'Footer Blur Edge': {
+      type: 'dropdown', default: 'Hard',
+      values: { 'Hard': {}, 'Fade': { 'other/footer-fade.css': SP } },
+    },
+    'Footer Tint': {
+      type: 'dropdown', default: 'Same as Play Bar',
+      values: {
+        'Same as Play Bar': {},
+        'Steam': v('--kmg-foot-base-set', STEAM_BAR, SP),
+        ...barColors('--kmg-foot-base-set'),
         'Custom': {},
       },
-      components: [{ name: 'Custom Play Bar Color', type: 'color-picker', on: 'Custom', default: '#0e141b', css_variable: '--kmg-bar-base', tabs: SP }],
+      components: [{ name: 'Custom Footer Color', type: 'color-picker', on: 'Custom', default: '#0e141b', css_variable: '--kmg-foot-base-set', tabs: SP }],
+    },
+    'Hero Behind Footer': {
+      type: 'checkbox', default: 'No',
+      values: { 'Yes': { 'gameview/hero-under-footer.css': SP }, 'No': {} },
     },
     'Connect Hero with Body': {
       type: 'checkbox', default: 'No',

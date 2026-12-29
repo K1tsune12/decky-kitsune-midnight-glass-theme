@@ -4,7 +4,9 @@
   Style, tint and opacity are driven by the variables below.
 */
 :root {
-  --kmg-bar-base: rgb(14, 20, 27);
+  /* Play Bar Tint sets --kmg-bar-base-set, Bars Color --kmg-bars-base-set;
+     neither is defined in a file, so the order the files load in never matters */
+  --kmg-bar-base: var(--kmg-bar-base-set, var(--kmg-bars-base-set, rgb(14, 20, 27)));
   --kmg-bar-alpha: 0.33;
   --kmg-bar-full: color-mix(in srgb, var(--kmg-bar-base) calc(var(--kmg-bar-alpha) * 100%), transparent);
   --kmg-bar-half: color-mix(in srgb, var(--kmg-bar-base) calc(var(--kmg-bar-alpha) * 50%), transparent);

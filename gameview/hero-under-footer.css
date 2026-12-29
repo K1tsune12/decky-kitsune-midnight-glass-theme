@@ -1,0 +1,10 @@
+/*
+  Hero Behind Footer: the hero image continues behind the footer instead of
+  ending at its top edge, so a blurred footer shows the art the way the Play
+  bar does (otherwise only the dark page background is behind it). The image
+  gets the footer's height taller, so it is framed a little differently.
+  Stronger than clean.css's value; Connect Hero with Body still wins.
+*/
+html:root {
+  --kmg-image-height: 100vh;
+}
