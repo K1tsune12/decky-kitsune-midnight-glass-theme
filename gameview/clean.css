@@ -21,6 +21,20 @@
   --kmg-extra-bars: 56px;
 }
 
+/* Give it exactly the height counted above: on a TV its text is a little
+   shorter, which left a gap of a few pixels between the Play bar and the
+   footer. HLTB keeps its "absolute" variant hidden, so leave that one alone. */
+#hltb-for-deck .hltb-info:not([class*="clean"], .hltb-info-absolute) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: var(--kmg-extra-bars);
+}
+
+#hltb-for-deck .hltb-info:not([class*="clean"], .hltb-info-absolute) > ul {
+  flex: 1;
+}
+
 /* The footer stays fixed over the game page: give it the glass look so what
    scrolls under it reads as passing behind a bar. */
 :root:has(.sharedappdetailsheader_TopCapsule_2meE3) .footer_BasicFooter_3T1iF {
